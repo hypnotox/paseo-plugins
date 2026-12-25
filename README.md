@@ -10,6 +10,7 @@ Published plugins for [Paseo](https://paseo.sh). Each plugin lives in its own re
 | [paseo-better-projects](https://github.com/hypnotox/paseo-better-projects) | `hypnotox-better-projects` | Adds a searchable Projects page, nested projects and virtual folders, project keys, optional AWF badges and filter, project actions, and git status across hosts | App + daemon |
 | [paseo-composer-sync](https://github.com/hypnotox/paseo-composer-sync) | `hypnotox-composer-sync` | Syncs a running session's composer text between the desktop and phone apps | App + daemon |
 | [paseo-continuity](https://github.com/hypnotox/paseo-continuity) | `hypnotox-continuity` | Context pressure notices, session stats and context-history UI, and `compact_session` / `handoff_session` tools; sensing also runs outside Paseo | App + daemon + tools + harness hooks |
+| [paseo-kde-agent-scopes](https://github.com/hypnotox/paseo-kde-agent-scopes) | `hypnotox-kde-agent-scopes` | Groups each local agent and its children in KDE System Monitor to show CPU and memory usage per agent on Linux | Daemon |
 | [paseo-multi-account](https://github.com/hypnotox/paseo-multi-account) | `hypnotox-multi-account` | Runs Claude, Antigravity, or Codex sessions on separate logins, moves running Claude or Antigravity sessions, and adds unified Accounts & Usage | App + daemon |
 | [paseo-peers](https://github.com/hypnotox/paseo-peers) | `hypnotox-peers` | Tells each agent which other Paseo agents are active in its git checkout (`checkout_peers`, `set_checkout`) | Daemon + tools + harness hooks |
 | [paseo-taskbook](https://github.com/hypnotox/paseo-taskbook) | `hypnotox-taskbook` | Per-project task board (tasks, epics, notes) in the apps and `task_*` tools for agents | App + daemon + tools |
@@ -38,6 +39,7 @@ paseo plugin install git:hypnotox/paseo-awf
 paseo plugin install git:hypnotox/paseo-better-projects
 paseo plugin install git:hypnotox/paseo-composer-sync
 paseo plugin install git:hypnotox/paseo-continuity
+paseo plugin install git:hypnotox/paseo-kde-agent-scopes
 paseo plugin install git:hypnotox/paseo-multi-account
 paseo plugin install git:hypnotox/paseo-peers
 paseo plugin install git:hypnotox/paseo-taskbook
@@ -51,7 +53,8 @@ paseo plugin ls
 paseo plugin update <id>
 ```
 
-- **App approval:** Plugins with an **App** surface (all except `paseo-peers` and `paseo-workspace-titles`) prompt once per device (desktop and phone separately) to allow them.
+- Plugins with an **App** surface prompt once per device (desktop and phone separately) to allow them.
+- For Codex and Antigravity in KDE System Monitor, complete the [one-time provider setup](https://github.com/hypnotox/paseo-kde-agent-scopes#codex-and-antigravity) on the daemon host.
 - Install and update the **harness hooks** for [paseo-continuity](https://github.com/hypnotox/paseo-continuity) and [paseo-peers](https://github.com/hypnotox/paseo-peers) separately from their Paseo plugins. Follow each repository's README. If you used `opencode plugin add`, run `opencode plugin update` to update all outdated OpenCode package plugins.
 - **Requirements and host setup:** Minimum Paseo versions, host tools and runtime requirements (such as `paseo`, `git`, `python3`, or `node:sqlite`), and OS notes live in each plugin's README.
 
@@ -62,9 +65,11 @@ Every plugin works on its own. Installing several together enables these integra
 - Several plugins can host the [shared runtime](#shared-library) while keeping their own operations and data out of shared hooks and runtime checkpoints.
   - [Composer Sync](https://github.com/hypnotox/paseo-composer-sync#how-it-works) handles draft writes and subscriptions locally.
   - [Continuity](https://github.com/hypnotox/paseo-continuity#how-it-works) handles compaction, handoff and recovery locally, including resume notes and session history.
+  - [KDE Agent Scopes](https://github.com/hypnotox/paseo-kde-agent-scopes#how-it-works) assigns systemd user scopes locally when an interactive agent launches.
   - [Multi Account](https://github.com/hypnotox/paseo-multi-account#how-accounts-are-kept-apart) selects logins and handles launch settings and usage reports locally.
   - [Peers](https://github.com/hypnotox/paseo-peers#how-it-works) keeps checkout paths and agent snapshots local. Its tools and harness hooks use the same rules to identify peers.
   - [Taskbook](https://github.com/hypnotox/paseo-taskbook#installation) handles board changes, agent tools and access decisions locally.
+- [KDE Agent Scopes](https://github.com/hypnotox/paseo-kde-agent-scopes) and [Multi Account 0.4.0 or newer](https://github.com/hypnotox/paseo-multi-account#shared-provider-commands) share one command per provider on Linux. Codex and Antigravity can run on separate logins while KDE groups processes by agent. Antigravity subagent tracking stays available.
 - [Workspace Titles](https://github.com/hypnotox/paseo-workspace-titles#how-it-works) preserves the active project key when an agent changes the topic with `set_titles`. When both plugins join the [shared runtime](#shared-library), [Better Projects](https://github.com/hypnotox/paseo-better-projects#organize-projects) rejects a topic that would be empty after removing the key. For example, with key `PP`, `PP - Design` is valid and `PP -` is rejected.
 - [Taskbook](https://github.com/hypnotox/paseo-taskbook#with-better-projects) suggests the [Better Projects](https://github.com/hypnotox/paseo-better-projects) key for a new board or highlights an existing match. On a parent board, turn on **Include descendants** to see tasks and notes from linked projects beneath it. Choose agent permissions separately under **Default access**. Moving projects leaves those permissions unchanged.
 - [Continuity](https://github.com/hypnotox/paseo-continuity) records the predecessor agent ID on each handoff successor. Other plugins can read that ID even after a restart.
