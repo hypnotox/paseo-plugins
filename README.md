@@ -7,7 +7,7 @@ Published plugins for [Paseo](https://paseo.sh). Each plugin lives in its own re
 | Plugin | ID | What it does | Surface |
 |---|---|---|---|
 | [paseo-awf](https://github.com/hypnotox/paseo-awf) | `hypnotox-awf` | Shows a project's [Agentic Workflows](https://github.com/hypnotox/agentic-workflows) version, available update, active efforts, worktrees, topics, and pending decisions above the composer | App + daemon |
-| [paseo-better-projects](https://github.com/hypnotox/paseo-better-projects) | `hypnotox-better-projects` | Adds a searchable Projects page, nested virtual folders, AWF version badges and filter, project actions, and git status across hosts | App + daemon |
+| [paseo-better-projects](https://github.com/hypnotox/paseo-better-projects) | `hypnotox-better-projects` | Adds a searchable Projects page, nested projects and virtual folders, project keys, AWF version badges and filter, project actions, and git status across hosts | App + daemon |
 | [paseo-composer-sync](https://github.com/hypnotox/paseo-composer-sync) | `hypnotox-composer-sync` | Syncs a running session's composer text between the desktop and phone apps | App + daemon |
 | [paseo-continuity](https://github.com/hypnotox/paseo-continuity) | `hypnotox-continuity` | Context pressure notices, session stats and context-history UI, and `compact_session` / `handoff_session` tools; sensing also runs outside Paseo | App + daemon + tools + harness hooks |
 | [paseo-multi-account](https://github.com/hypnotox/paseo-multi-account) | `hypnotox-multi-account` | Runs Claude, Antigravity, or Codex sessions on separate logins, moves running Claude or Antigravity sessions, and adds unified Accounts & Usage | App + daemon |
@@ -57,8 +57,9 @@ paseo plugin update <id>
 
 ## How they work together
 
-Every plugin works on its own. When several are installed together, a few cooperate automatically:
+Every plugin works on its own. Installing several together enables these integrations.
 
+- [Taskbook](https://github.com/hypnotox/paseo-taskbook#with-better-projects) suggests the [Better Projects](https://github.com/hypnotox/paseo-better-projects) key for a new board or highlights an existing match. On a parent board, turn on **Include descendants** to see tasks and notes from linked projects beneath it. Choose agent permissions separately under **Default access**. Moving projects leaves those permissions unchanged.
 - **Continuity handoffs:** [paseo-continuity](https://github.com/hypnotox/paseo-continuity) tags each handoff successor with its predecessor agent ID through [paseo-plugin-core](https://github.com/hypnotox/paseo-plugin-core).
   - [paseo-multi-account](https://github.com/hypnotox/paseo-multi-account) keeps the predecessor's harness account on the successor.
   - [paseo-peers](https://github.com/hypnotox/paseo-peers) omits the predecessor from the successor's active peer list.
