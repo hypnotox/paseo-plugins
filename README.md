@@ -52,7 +52,7 @@ paseo plugin update <id>
 ```
 
 - **App approval:** Plugins with an **App** surface (all except `paseo-peers` and `paseo-workspace-titles`) prompt once per device (desktop and phone separately) to allow them.
-- **Harness integrations:** [paseo-continuity](https://github.com/hypnotox/paseo-continuity) and [paseo-peers](https://github.com/hypnotox/paseo-peers) also require installing their per-harness hooks; update those alongside the Paseo plugin using each repository's README.
+- Install and update the **harness hooks** for [paseo-continuity](https://github.com/hypnotox/paseo-continuity) and [paseo-peers](https://github.com/hypnotox/paseo-peers) separately from their Paseo plugins. Follow each repository's README. If you used `opencode plugin add`, run `opencode plugin update` to update all outdated OpenCode package plugins.
 - **Requirements and host setup:** Minimum Paseo versions, host tools and runtime requirements (such as `paseo`, `git`, `python3`, or `node:sqlite`), and OS notes live in each plugin's README.
 
 ## How they work together
