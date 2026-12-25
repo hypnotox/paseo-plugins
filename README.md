@@ -13,6 +13,7 @@ Published plugins for [Paseo](https://paseo.sh). Each plugin lives in its own re
 | [paseo-multi-account](https://github.com/hypnotox/paseo-multi-account) | `hypnotox-multi-account` | Runs Claude, Antigravity, or Codex sessions on separate logins, moves running Claude or Antigravity sessions, and adds unified Accounts & Usage | App + daemon |
 | [paseo-peers](https://github.com/hypnotox/paseo-peers) | `hypnotox-peers` | Tells each agent which other Paseo agents are active in its git checkout (`checkout_peers`, `set_checkout`) | Daemon + tools + harness hooks |
 | [paseo-taskbook](https://github.com/hypnotox/paseo-taskbook) | `hypnotox-taskbook` | Per-project task board (tasks, epics, notes) in the apps and `task_*` tools for agents | App + daemon + tools |
+| [paseo-workspace-titles](https://github.com/hypnotox/paseo-workspace-titles) | `hypnotox-workspace-titles` | Mirrors active workspace agent titles to `<prefix> - <workspace>` and gives agents `set_titles` | Daemon + tools |
 
 ## Quick install
 
@@ -24,7 +25,7 @@ paseo daemon config set pluginsEnabled true
 
 Git installs run `npm ci --omit=dev --ignore-scripts` on the daemon host to install runtime dependencies (including the pinned [paseo-plugin-core](https://github.com/hypnotox/paseo-plugin-core) archive), so the daemon host needs `npm` and access to GitHub and the npm registry.
 
-If you install a plugin that exposes agent tools (`paseo-continuity`, `paseo-peers`, or `paseo-taskbook`), also enable daemon tools:
+If you install a plugin that exposes agent tools (`paseo-continuity`, `paseo-peers`, `paseo-taskbook`, or `paseo-workspace-titles`), also enable daemon tools:
 
 ```bash
 paseo daemon config set daemon.tools.enabled true
@@ -40,6 +41,7 @@ paseo plugin install git:hypnotox/paseo-continuity
 paseo plugin install git:hypnotox/paseo-multi-account
 paseo plugin install git:hypnotox/paseo-peers
 paseo plugin install git:hypnotox/paseo-taskbook
+paseo plugin install git:hypnotox/paseo-workspace-titles
 ```
 
 Check status and update later using the `hypnotox-<name>` ID from the table above:
@@ -49,7 +51,7 @@ paseo plugin ls
 paseo plugin update <id>
 ```
 
-- **App approval:** Plugins with an **App** surface (all except `paseo-peers`) prompt once per device (desktop and phone separately) to allow them.
+- **App approval:** Plugins with an **App** surface (all except `paseo-peers` and `paseo-workspace-titles`) prompt once per device (desktop and phone separately) to allow them.
 - **Harness integrations:** [paseo-continuity](https://github.com/hypnotox/paseo-continuity) and [paseo-peers](https://github.com/hypnotox/paseo-peers) also require installing their per-harness hooks; update those alongside the Paseo plugin using each repository's README.
 - **Requirements and host setup:** Minimum Paseo versions, host tools and runtime requirements (such as `paseo`, `git`, `python3`, or `node:sqlite`), and OS notes live in each plugin's README.
 
@@ -61,6 +63,7 @@ Every plugin works on its own. When several are installed together, a few cooper
   - [paseo-multi-account](https://github.com/hypnotox/paseo-multi-account) keeps the predecessor's harness account on the successor.
   - [paseo-peers](https://github.com/hypnotox/paseo-peers) omits the predecessor from the successor's active peer list.
   - [paseo-taskbook](https://github.com/hypnotox/paseo-taskbook) inherits board access and transfers held items to the successor.
+  - [paseo-workspace-titles](https://github.com/hypnotox/paseo-workspace-titles) carries the predecessor's custom prefix and active ordinal onto the successor.
 - **AWF status:** [paseo-awf](https://github.com/hypnotox/paseo-awf) shows per-project AWF details inside a session, while [paseo-better-projects](https://github.com/hypnotox/paseo-better-projects) shows AWF version badges and an **AWF adopters** filter across projects; both use the same reader in [paseo-plugin-core](https://github.com/hypnotox/paseo-plugin-core).
 
 ## Shared library
