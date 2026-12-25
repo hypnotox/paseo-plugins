@@ -62,6 +62,7 @@ Every plugin works on its own. Installing several together enables these integra
 - Several plugins can host the [shared runtime](#shared-library) while keeping their own operations and data out of shared hooks and runtime checkpoints.
   - [Composer Sync](https://github.com/hypnotox/paseo-composer-sync#how-it-works) handles draft writes and subscriptions locally.
   - [Continuity](https://github.com/hypnotox/paseo-continuity#how-it-works) handles compaction, handoff and recovery locally, including resume notes and session history.
+  - [Multi Account](https://github.com/hypnotox/paseo-multi-account#how-accounts-are-kept-apart) selects logins and handles launch settings and usage reports locally.
   - [Peers](https://github.com/hypnotox/paseo-peers#how-it-works) keeps checkout paths and agent snapshots local. Its tools and harness hooks use the same rules to identify peers.
   - [Taskbook](https://github.com/hypnotox/paseo-taskbook#installation) handles board changes, agent tools and access decisions locally.
 - [Workspace Titles](https://github.com/hypnotox/paseo-workspace-titles#how-it-works) preserves the active project key when an agent changes the topic with `set_titles`. When both plugins join the [shared runtime](#shared-library), [Better Projects](https://github.com/hypnotox/paseo-better-projects#organize-projects) rejects a topic that would be empty after removing the key. For example, with key `PP`, `PP - Design` is valid and `PP -` is rejected.
