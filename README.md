@@ -23,7 +23,7 @@ Enable plugins on the Paseo daemon:
 paseo daemon config set pluginsEnabled true
 ```
 
-Git installs run `npm ci --omit=dev --ignore-scripts` on the daemon host to install runtime dependencies (including the pinned [paseo-plugin-core](https://github.com/hypnotox/paseo-plugin-core) archive), so the daemon host needs `npm` and access to GitHub and the npm registry.
+Git installs run `npm ci --omit=dev --ignore-scripts` on the daemon host to install runtime dependencies, including the pinned version of [paseo-plugin-core](https://github.com/hypnotox/paseo-plugin-core). The daemon host needs `npm` and access to GitHub and the npm registry.
 
 If you install a plugin that exposes agent tools (`paseo-continuity`, `paseo-peers`, `paseo-taskbook`, or `paseo-workspace-titles`), also enable daemon tools:
 
@@ -69,7 +69,9 @@ Every plugin works on its own. Installing several together enables these integra
 
 ## Shared library
 
-[paseo-plugin-core](https://github.com/hypnotox/paseo-plugin-core) holds the shared TypeScript contracts, utilities, and CI/config defaults consumed as pinned archives by the plugins above. It is a library, not an installable Paseo plugin.
+[paseo-plugin-core](https://github.com/hypnotox/paseo-plugin-core) provides shared TypeScript contracts, utilities, and CI defaults. Each plugin installs its own copy automatically.
+
+Plugin authors can opt into the [shared server runtime](https://github.com/hypnotox/paseo-plugin-core/blob/main/runtime.md) to run modules and intercept operations across plugins. The newest active copy of core among participating plugins hosts the worker. SQLite preserves checkpoints when another copy takes over. No separate core installation is needed.
 
 ## Issues and license
 
