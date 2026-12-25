@@ -66,7 +66,7 @@ Every plugin works on its own. Installing several together enables these integra
   - [paseo-peers](https://github.com/hypnotox/paseo-peers) omits the predecessor from the successor's active peer list.
   - [paseo-taskbook](https://github.com/hypnotox/paseo-taskbook) inherits board access and transfers held items to the successor.
   - [paseo-workspace-titles](https://github.com/hypnotox/paseo-workspace-titles) carries the predecessor's custom prefix and active ordinal onto the successor.
-- **AWF status:** [paseo-awf](https://github.com/hypnotox/paseo-awf) shows per-project AWF details inside a session, while [paseo-better-projects](https://github.com/hypnotox/paseo-better-projects) shows AWF version badges and an **AWF adopters** filter across projects; both use the same reader in [paseo-plugin-core](https://github.com/hypnotox/paseo-plugin-core).
+- [AWF](https://github.com/hypnotox/paseo-awf) shows project details inside a session. [Better Projects](https://github.com/hypnotox/paseo-better-projects) uses the same version reader for project badges and the **AWF adopters** filter. Plugins in the [shared runtime](#shared-library) can transform or veto AWF’s displayed version, counts and update comparison. AWF leaves project IDs, paths and document contents out of those hooks.
 
 ## Shared library
 
