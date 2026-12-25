@@ -59,7 +59,10 @@ paseo plugin update <id>
 
 Every plugin works on its own. Installing several together enables these integrations.
 
-- [Composer Sync](https://github.com/hypnotox/paseo-composer-sync#how-it-works) and [Taskbook](https://github.com/hypnotox/paseo-taskbook#installation) can host the [shared runtime](#shared-library) for other plugins. Composer Sync handles draft writes and subscriptions locally. Taskbook handles board changes, agent tools and access decisions locally. Both keep their data out of shared hooks and runtime checkpoints.
+- Several plugins can host the [shared runtime](#shared-library) while keeping their own operations and data out of shared hooks and runtime checkpoints.
+  - [Composer Sync](https://github.com/hypnotox/paseo-composer-sync#how-it-works) handles draft writes and subscriptions locally.
+  - [Peers](https://github.com/hypnotox/paseo-peers#how-it-works) keeps checkout paths and agent snapshots local. Its tools and harness hooks use the same rules to identify peers.
+  - [Taskbook](https://github.com/hypnotox/paseo-taskbook#installation) handles board changes, agent tools and access decisions locally.
 - [Workspace Titles](https://github.com/hypnotox/paseo-workspace-titles#how-it-works) preserves the active project key when an agent changes the topic with `set_titles`. When both plugins join the [shared runtime](#shared-library), [Better Projects](https://github.com/hypnotox/paseo-better-projects#organize-projects) rejects a topic that would be empty after removing the key. For example, with key `PP`, `PP - Design` is valid and `PP -` is rejected.
 - [Taskbook](https://github.com/hypnotox/paseo-taskbook#with-better-projects) suggests the [Better Projects](https://github.com/hypnotox/paseo-better-projects) key for a new board or highlights an existing match. On a parent board, turn on **Include descendants** to see tasks and notes from linked projects beneath it. Choose agent permissions separately under **Default access**. Moving projects leaves those permissions unchanged.
 - **Continuity handoffs:** [paseo-continuity](https://github.com/hypnotox/paseo-continuity) tags each handoff successor with its predecessor agent ID through [paseo-plugin-core](https://github.com/hypnotox/paseo-plugin-core).
