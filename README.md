@@ -7,7 +7,7 @@ Published plugins for [Paseo](https://paseo.sh). Each plugin lives in its own re
 | Plugin | ID | What it does | Surface |
 |---|---|---|---|
 | [paseo-awf](https://github.com/hypnotox/paseo-awf) | `hypnotox-awf` | Shows a project's [Agentic Workflows](https://github.com/hypnotox/agentic-workflows) version, available update, active efforts, worktrees, topics, and pending decisions above the composer | App + daemon |
-| [paseo-better-projects](https://github.com/hypnotox/paseo-better-projects) | `hypnotox-better-projects` | Adds a searchable Projects page, nested projects and virtual folders, project keys, AWF version badges and filter, project actions, and git status across hosts | App + daemon |
+| [paseo-better-projects](https://github.com/hypnotox/paseo-better-projects) | `hypnotox-better-projects` | Adds a searchable Projects page, nested projects and virtual folders, project keys, optional AWF badges and filter, project actions, and git status across hosts | App + daemon |
 | [paseo-composer-sync](https://github.com/hypnotox/paseo-composer-sync) | `hypnotox-composer-sync` | Syncs a running session's composer text between the desktop and phone apps | App + daemon |
 | [paseo-continuity](https://github.com/hypnotox/paseo-continuity) | `hypnotox-continuity` | Context pressure notices, session stats and context-history UI, and `compact_session` / `handoff_session` tools; sensing also runs outside Paseo | App + daemon + tools + harness hooks |
 | [paseo-multi-account](https://github.com/hypnotox/paseo-multi-account) | `hypnotox-multi-account` | Runs Claude, Antigravity, or Codex sessions on separate logins, moves running Claude or Antigravity sessions, and adds unified Accounts & Usage | App + daemon |
@@ -67,16 +67,17 @@ Every plugin works on its own. Installing several together enables these integra
   - [Taskbook](https://github.com/hypnotox/paseo-taskbook#installation) handles board changes, agent tools and access decisions locally.
 - [Workspace Titles](https://github.com/hypnotox/paseo-workspace-titles#how-it-works) preserves the active project key when an agent changes the topic with `set_titles`. When both plugins join the [shared runtime](#shared-library), [Better Projects](https://github.com/hypnotox/paseo-better-projects#organize-projects) rejects a topic that would be empty after removing the key. For example, with key `PP`, `PP - Design` is valid and `PP -` is rejected.
 - [Taskbook](https://github.com/hypnotox/paseo-taskbook#with-better-projects) suggests the [Better Projects](https://github.com/hypnotox/paseo-better-projects) key for a new board or highlights an existing match. On a parent board, turn on **Include descendants** to see tasks and notes from linked projects beneath it. Choose agent permissions separately under **Default access**. Moving projects leaves those permissions unchanged.
-- **Continuity handoffs:** [paseo-continuity](https://github.com/hypnotox/paseo-continuity) tags each handoff successor with its predecessor agent ID through [paseo-plugin-core](https://github.com/hypnotox/paseo-plugin-core).
+- [Continuity](https://github.com/hypnotox/paseo-continuity) records the predecessor agent ID on each handoff successor. Other plugins can read that ID even after a restart.
   - [paseo-multi-account](https://github.com/hypnotox/paseo-multi-account) keeps the predecessor's harness account on the successor.
   - [paseo-peers](https://github.com/hypnotox/paseo-peers) omits the predecessor from the successor's active peer list.
   - [paseo-taskbook](https://github.com/hypnotox/paseo-taskbook) inherits board access and transfers held items to the successor.
   - [paseo-workspace-titles](https://github.com/hypnotox/paseo-workspace-titles) carries the predecessor's custom prefix and active ordinal onto the successor.
-- [AWF](https://github.com/hypnotox/paseo-awf) shows project details inside a session. [Better Projects](https://github.com/hypnotox/paseo-better-projects) uses the same version reader for project badges and the **AWF adopters** filter. Plugins in the [shared runtime](#shared-library) can transform or veto AWF’s displayed version, counts and update comparison. AWF leaves project IDs, paths and document contents out of those hooks.
+- [AWF](https://github.com/hypnotox/paseo-awf) supplies version badges and the **AWF adopters** filter in [Better Projects](https://github.com/hypnotox/paseo-better-projects). Use version 0.3.0 or later of both plugins. Allow Better Projects where you open **Projects**, and install and allow AWF on each host whose versions you want to see. Hosts without AWF still show their projects.
+- The project list uses AWF's local version records. For the in-session AWF pill, plugins in the [shared runtime](#shared-library) can transform or veto the version, counts and update comparison. Those hooks receive no project IDs, paths or document contents.
 
 ## Shared library
 
-[paseo-plugin-core](https://github.com/hypnotox/paseo-plugin-core) provides shared TypeScript contracts, utilities, and CI defaults. Each plugin installs its own copy automatically.
+[paseo-plugin-core](https://github.com/hypnotox/paseo-plugin-core) provides [cross-plugin contracts](https://github.com/hypnotox/paseo-plugin-core#cross-plugin-contracts), utilities and CI defaults. Each plugin installs its own copy automatically. Core defines the shared names and data formats. Plugins register the handlers and implement the features.
 
 Plugin authors can opt into the [shared server runtime](https://github.com/hypnotox/paseo-plugin-core/blob/main/runtime.md) to run modules and intercept operations across plugins. The newest active copy of core among participating plugins hosts the worker. SQLite preserves checkpoints when another copy takes over. No separate core installation is needed.
 
