@@ -59,6 +59,7 @@ paseo plugin update <id>
 
 Every plugin works on its own. Installing several together enables these integrations.
 
+- **Workspace titles** — [Workspace Titles](https://github.com/hypnotox/paseo-workspace-titles#how-it-works) keeps a project's active key when an agent changes the topic with `set_titles`. Plugins that join the [shared runtime](#shared-library) can transform or veto the proposed topic before it is saved.
 - [Taskbook](https://github.com/hypnotox/paseo-taskbook#with-better-projects) suggests the [Better Projects](https://github.com/hypnotox/paseo-better-projects) key for a new board or highlights an existing match. On a parent board, turn on **Include descendants** to see tasks and notes from linked projects beneath it. Choose agent permissions separately under **Default access**. Moving projects leaves those permissions unchanged.
 - **Continuity handoffs:** [paseo-continuity](https://github.com/hypnotox/paseo-continuity) tags each handoff successor with its predecessor agent ID through [paseo-plugin-core](https://github.com/hypnotox/paseo-plugin-core).
   - [paseo-multi-account](https://github.com/hypnotox/paseo-multi-account) keeps the predecessor's harness account on the successor.
