@@ -7,7 +7,7 @@ Published plugins for [Paseo](https://paseo.sh). Each plugin lives in its own re
 | Plugin | ID | What it does | Surface |
 |---|---|---|---|
 | [paseo-awf](https://github.com/hypnotox/paseo-awf) | `hypnotox-awf` | Shows a project's [Agentic Workflows](https://github.com/hypnotox/agentic-workflows) version, available update, active efforts, worktrees, topics, and pending decisions above the composer | App + daemon |
-| [paseo-better-projects](https://github.com/hypnotox/paseo-better-projects) | `hypnotox-better-projects` | Organizes projects across hosts with search, nested projects and folders, project keys, agent defaults, optional AWF badges and filtering, project actions, and Git status | App + daemon |
+| [paseo-better-projects](https://github.com/hypnotox/paseo-better-projects) | `hypnotox-better-projects` | Shows active sessions above a draggable project tree in an optional sidebar. Organizes projects across hosts with search, folders, project keys, agent defaults, optional AWF badges and filtering, and Git status | App + daemon |
 | [paseo-composer-sync](https://github.com/hypnotox/paseo-composer-sync) | `hypnotox-composer-sync` | Syncs a running session's composer text between the desktop and phone apps | App + daemon |
 | [paseo-continuity](https://github.com/hypnotox/paseo-continuity) | `hypnotox-continuity` | Context pressure notices, session stats and context-history UI, and `compact_session` / `handoff_session` tools; sensing also runs outside Paseo | App + daemon + tools + harness hooks |
 | [paseo-kde-agent-scopes](https://github.com/hypnotox/paseo-kde-agent-scopes) | `hypnotox-kde-agent-scopes` | Groups each local agent and its children in KDE System Monitor to show CPU and memory usage per agent on Linux | Daemon |
