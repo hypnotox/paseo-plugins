@@ -13,7 +13,7 @@ Published plugins for [Paseo](https://paseo.sh). Each plugin lives in its own re
 | [paseo-kde-agent-scopes](https://github.com/hypnotox/paseo-kde-agent-scopes) | `hypnotox-kde-agent-scopes` | Groups each local agent and its children in KDE System Monitor to show CPU and memory usage per agent on Linux | Daemon |
 | [paseo-multi-account](https://github.com/hypnotox/paseo-multi-account) | `hypnotox-multi-account` | Runs Claude, Antigravity, or Codex sessions on separate logins, moves running Claude or Antigravity sessions, and adds unified Accounts & Usage | App + daemon |
 | [paseo-peers](https://github.com/hypnotox/paseo-peers) | `hypnotox-peers` | Tells each agent which other Paseo agents are active in its git checkout (`checkout_peers`, `set_checkout`) | Daemon + tools + harness hooks |
-| [paseo-taskbook](https://github.com/hypnotox/paseo-taskbook) | `hypnotox-taskbook` | Per-project task board (tasks, epics, notes) in the apps and `task_*` tools for agents | App + daemon + tools |
+| [paseo-taskbook](https://github.com/hypnotox/paseo-taskbook) | `hypnotox-taskbook` | Organizes tasks, epics and notes on project and meta boards, resumes board updates after daemon restarts, and gives agents `task_*` tools | App + daemon + tools |
 | [paseo-workspace-titles](https://github.com/hypnotox/paseo-workspace-titles) | `hypnotox-workspace-titles` | Mirrors active workspace agent titles to `<prefix> - <workspace>` and gives agents `set_titles` | Daemon + tools |
 
 ## Quick install
